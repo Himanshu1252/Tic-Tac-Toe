@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIC TAC TOE — NEXUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">
+        <span class="logo-x">X</span>
+        <span class="logo-title">NEXUS</span>
+        <span class="logo-o">O</span>
+      </h1>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon">☀</span>
+      </button>
+    </header>
+
+    <!-- Mode selector -->
+    <section class="mode-section">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="pvp">
+          <span class="tab-icon">👥</span>
+          <span>PvP</span>
+        </button>
+        <button class="mode-tab" data-mode="ai">
+          <span class="tab-icon">🤖</span>
+          <span>vs AI</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Difficulty selector (AI only) -->
+    <section class="difficulty-section" id="difficultySection">
+      <p class="section-label">DIFFICULTY</p>
+      <div class="difficulty-tabs">
+        <button class="diff-btn" data-diff="easy">
+          <span class="diff-name">EASY</span>
+          <span class="diff-desc">Random moves</span>
+        </button>
+        <button class="diff-btn active" data-diff="medium">
+          <span class="diff-name">MEDIUM</span>
+          <span class="diff-desc">Half smart</span>
+        </button>
+        <button class="diff-btn" data-diff="hard">
+          <span class="diff-name">HARD</span>
+          <span class="diff-desc">Unbeatable</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Status display -->
+    <section class="status-section">
+      <div class="status-badge" id="statusBadge">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Player X's turn</span>
+      </div>
+    </section>
+
+    <!-- Game Board -->
+    <main class="board-wrapper">
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+    </main>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard">
+      <div class="score-item score-x">
+        <div class="score-symbol">X</div>
+        <div class="score-label" id="labelX">PLAYER X</div>
+        <div class="score-value" id="scoreX">0</div>
+      </div>
+      <div class="score-item score-draw">
+        <div class="score-symbol">—</div>
+        <div class="score-label">DRAWS</div>
+        <div class="score-value" id="scoreDraw">0</div>
+      </div>
+      <div class="score-item score-o">
+        <div class="score-symbol">O</div>
+        <div class="score-label" id="labelO">PLAYER O</div>
+        <div class="score-value" id="scoreO">0</div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button class="btn-restart" id="restartBtn">
+        <span class="btn-icon">↺</span> RESTART
+      </button>
+      <button class="btn-reset" id="resetBtn">
+        <span class="btn-icon">⊘</span> RESET SCORES
+      </button>
+    </section>
+
+  </div>
+
+  <!-- Result overlay -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-card">
+      <div class="overlay-emoji" id="overlayEmoji"></div>
+      <div class="overlay-title" id="overlayTitle"></div>
+      <div class="overlay-sub" id="overlaySub"></div>
+      <button class="btn-play-again" id="playAgainBtn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
